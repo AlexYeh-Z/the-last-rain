@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>The Last Rain · Showerhead lab</title>
+<style>@@CSS@@</style>
+</head>
+<body id="top">
+<header>
+<a class="brand" href="#top" aria-label="The Last Rain">
+<svg width="57" height="44" viewBox="0 0 57 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4">
+<path d="M23 3h10v8l6 5-22 4 6-9V3Z" fill="#dce7e1"/>
+<path d="m4 23 47-10 1 6L5 29Z" fill="#65bfd4"/><path d="m12 33 1 5m10-8 1 4m11-7 1 2m9-5 1 4" stroke="#166b93" stroke-linecap="round"/>
+</svg>
+</a>
+<nav><a href="#lab">[[Lab|模拟]]</a><a href="#results">[[Findings|结果]]</a><a href="#home">[[Field test|实测]]</a>
+<button id="language" lang="zh-Hans">中文</button></nav>
+</header>
+<main>
+<h1>[[The Last Rain|最后一场雨]]</h1>
+<p class="lead">[[The shower goes quiet. You reach for a towel. Then it rains again. Can a different angle help?|关水，等到没动静，刚拿起毛巾，花洒又下起了雨。换个停放角度会怎样？]]</p>
+<noscript>Enable JavaScript to run this local model. 请启用 JavaScript。</noscript>
+<div id="lab" class="lab">
+<section class="figure" aria-label="Model comparison">
+<div class="row toolbar">
+<div class="choices" id="sizes" role="group" aria-label="Showerhead">
+<button data-family="rain" aria-pressed="true">[[Overhead|大顶喷]]</button><button data-family="hand" aria-pressed="false">[[Handheld|手持]]</button>
+</div>
+<div class="clockset"><output id="clock" aria-live="off">000 s</output><button id="play" class="play"><svg width="13" height="16" viewBox="0 0 13 16" fill="currentColor" aria-hidden="true"><path id="playIcon" d="M1 1L12 8 1 15Z"/></svg><span id="playWord">Play</span></button></div>
+</div>
+<div class="twins">
+<div><div class="traceName"><i class="sample"></i><span>[[Usual|平时]]</span> <b id="initialAngle"></b></div></div>
+<div><div class="traceName"><i class="sample change"></i><span id="trialName"></span> <b id="trialAngle"></b></div></div>
+</div>
+<div class="sections"><canvas id="cut" width="1100" height="310" role="img" aria-describedby="dynamic"></canvas></div>
+<div class="twins now"><div><b id="waterA"></b><span>[[mL left|毫升余水]]</span><div class="bar"><i id="barA"></i></div></div>
+<div><b id="waterB"></b><span>[[mL left|毫升余水]]</span><div class="bar"><i id="barB"></i></div></div></div>
+<div class="row chartTitle"><span>[[Water inside (mL)|腔内余水（毫升）]]</span><span id="airNote"></span></div>
+<canvas id="plot" width="1040" height="234" role="img" aria-describedby="dynamic"></canvas>
+<input id="slider" type="range" min="0" max="330" value="0" step="1" aria-label="Seconds since shutoff">
+<div class="row jumps" role="group" aria-label="Jump to a time">
+<button data-sec="0">[[Start|关水]]</button><button data-sec="30">30 s</button><button data-sec="90">90 s</button><button data-sec="95">95 s</button><button data-sec="330">[[End|结束]]</button>
+</div>
+<div class="testline">
+<label class="check"><input id="air" type="checkbox" checked>[[Admit air at 90 s|在第 90 秒开放进气通路]]</label>
+<p>[[An imposed test. Switch it off to see undisturbed drainage.|进气是设定的测试条件。关闭它即可观察自然排水。]]</p>
+</div>
+<p class="screenonly" id="dynamic"></p>
+</section>
+<section class="controls" aria-label="Change the trial">
+<div class="row"><h2>[[What changes?|改变什么？]]</h2><button id="reset" class="link">[[Reset|重置]]</button></div>
+<div class="choices" id="changes" role="group" aria-label="Trial">
+<button data-arm="park" aria-pressed="true">[[Angle|角度]]</button><button data-arm="design" aria-pressed="false">[[Design|结构]]</button><button data-arm="both" aria-pressed="false">[[Both|两者]]</button></div>
+<div class="adjust">
+<label for="usual">[[Usual angle|原停放角度]] <output id="usualVal"></output></label>
+<input id="usual" type="range" step="0.1">
+<label for="tilt">[[Trial angle|试验角度]] <output id="tiltVal"></output></label>
+<input id="tilt" type="range" min="0" step="0.1">
+<p id="poseNote"></p></div>
+<div id="designInfo" hidden>
+<p id="spec"></p>
+<label class="check"><input id="dry" type="checkbox" checked>[[Dedicated air return|独立回气通路]]</label>
+</div>
+<table class="scores"><caption id="source"></caption><thead><tr><th scope="col">[[Volume (mL)|水量（毫升）]]</th><th scope="col">[[Usual|平时]]</th><th scope="col">[[Trial|试验]]</th></tr></thead>
+<tbody>
+<tr><th scope="row">[[Inside at 30 s|30 秒时余水]]</th><td id="hold0"></td><td id="hold1"></td></tr>
+<tr><th scope="row">[[Out from 30 to 330 s|30 至 330 秒流出]]</th><td id="late0"></td><td id="late1"></td></tr>
+<tr><th scope="row">[[Largest late 5 s bin|后段 5 秒峰值]]</th><td id="peak0"></td><td id="peak1"></td></tr>
+<tr><th scope="row">[[Inside at 330 s|330 秒时余水]]</th><td id="end0"></td><td id="end1"></td></tr>
+</tbody></table>
+<p class="finding" id="judgment" aria-live="polite"></p>
+<button id="case90" class="primary">[[Show a counterexample|查看倾斜后集中出水的反例]]</button>
+</section>
+</div>
+<section class="explore">
+<div class="row">
+<div><h2>[[Replay the study|回放研究工况]]</h2><p>[[One synthetic setting at a time. Drops illustrate the flow. Playback skips ahead in quiet intervals.|每次回放一组模拟条件。水滴仅作示意，回放会跳过部分时段。]]</p></div>
+<div class="row example">
+<label for="case">[[Case|工况]]</label>
+<select id="case"></select>
+<button id="apply" class="outline">[[Load|载入]]</button>
+</div>
+</div>
+<details id="advanced"><summary>[[Change the chamber and the water films|调整腔体和水膜参数]]</summary>
+<div class="sliders">
+<div><label for="fill">[[Initial fill|起始充水率]]<output id="fillVal"></output></label><input type="range" id="fill" min="45" max="99.9" step="0.1"></div>
+<div><label for="water">[[Outlet pinning|出水阻滞系数]]<output id="waterVal"></output></label><input type="range" id="water" min="0" max="0.9" step="0.001"></div>
+<div><label for="film">[[Film at exposed holes|露出水面的孔口水膜]]<output id="filmVal"></output></label><input type="range" id="film" min="0" max="1" step="0.001"></div>
+<div><label for="gapScale">[[Chamber depth|腔体厚度]]<output id="gapScaleVal"></output></label><input type="range" id="gapScale" min=".6" max="1.45" step=".01"></div>
+</div>
+<p>[[A larger pinning coefficient lets a meniscus hold back more water. A value of 0.68 tests the scale of one published bottle experiment. It has not been measured on either showerhead.|出水阻滞系数越大，弯曲水面能托住的水越多。0.68 用于对照已发表的小孔水瓶实验，两类花洒上都没有实测这个数值。]]</p>
+</details>
+<div class="row meta"><span id="setup"></span><button id="save" class="link">[[Save setup and results|保存条件与结果]]</button></div>
+</section>
+<section class="report" id="results">
+<div class="article">
+<h2>[[Does it help on average?|平均来看有用吗？]]</h2>
+<p>[[The table pairs the same 512 fresh settings. A design change adds an internal slope, redistributes the openings and admits air after shutoff. The parking change leaves the hardware alone.|表中四种做法使用同样的 512 组新工况。结构方案改变内部坡度和孔径分配，关水后允许回气。只改角度时保持原结构。]]</p>
+<p>[[Both calculations use the same geometries and pinning assumptions. One admits air as fast as needed. The other limits the air flow and tracks gas pressure.|两种计算共享几何和水膜假设。一种假定气压瞬间平衡，另一种限制进气量并追踪腔内气压。]]</p>
+<p id="assumptions"></p>
+</div>
+<div class="evidence">
+<div class="row"><h3 id="studyFamily"></h3><select id="model" aria-label="Air model"><option value="instant">[[Instant balance|瞬时平衡]]</option><option value="finite">[[Finite flow|有限进气]]</option></select></div>
+<table id="means"><caption>[[Mean mL. “Peak” takes the larger 5 s bin across the two branches.|平均毫升数。“峰值”取两个分支中最大的 5 秒水量。]]</caption>
+<thead><tr><th scope="col">[[Change|方案]]</th><th scope="col">[[Left at 30 s|30 秒余水]]</th><th scope="col">[[Peak|峰值]]</th><th scope="col">[[Late*|后段*]]</th></tr></thead><tbody id="meanRows"></tbody></table>
+<label for="weight">[[*Weight on the air test|*进气测试权重]]<output id="weightVal"></output></label>
+<input id="weight" type="range" min="0" max="100" step=".1" value="0">
+<p>[[0% uses undisturbed runs only. 100% uses the imposed air test only. Intermediate values mix the two means. This is your assumption, independent of the replay above.|0% 只看无扰动，100% 只看第 90 秒进气。中间值是两者的加权平均。它是你的假设，与上方回放独立。]]</p>
+<p id="mixture" aria-live="polite"></p>
+</div>
+</section>
+<section id="home" class="field">
+<div class="article">
+<h2>[[Try it with your own shower|在家做一次对照]]</h2>
+<p>[[Use cool water and a dry observer. Compare your normal position A with one permitted change B. Keep the spray mode, flow and run time the same. Use the normal shutoff. Never force a joint, climb or open a fitting.|用凉水，由干燥处的观察者记录。A 是平时的放法，B 只改变一个允许调整的条件。出水模式、流量、时长和关水方式一致。不要硬扳、登高或拆改。]]</p>
+<p>[[Weigh separate catches for 0 to 30 s and 30 to 330 s. Mark any release in the last 30 s. Only repeat an optional recovery step if the fitting permits it. You cannot tell how much is left from silence alone.|分别称量前 30 秒和随后 5 分钟接到的水。记录最后 30 秒是否仍有出水。只有器具允许才做统一的可选补测。仅凭安静不能断定已经排空。]]</p>
+<p>[[If water keeps coming, ask the manufacturer or a qualified service technician. This model has no continuing supply and cannot diagnose a leak.|如果持续出水，请联系厂家或合格检修人员。本模型没有持续供水，无法诊断漏水。]]</p>
+<a href="https://github.com/AlexYeh-Z/the-last-rain/blob/v1.0.0/docs/PROTOCOL.md" target="_blank" rel="noreferrer">[[Full field protocol on GitHub|GitHub 完整实验步骤]]</a>
+</div>
+<div class="evidence">
+<h3>[[Six pairs, twelve runs|六组交替对照]]</h3>
+<p>[[Enter net gains in grams. Set tail to 1 for any release from 300 to 330 s, otherwise 0. Leave all recovery cells blank if you skip the extra collection. Files stay on this device.|填写净增重克数。300 到 330 秒内有出水，tail 填 1，否则填 0。不做补测时 recovery 一列全部留空。文件仅在本机处理。]]</p>
+<div class="links"><button class="link" id="blank">[[Blank CSV|下载空表]]</button><button class="link" id="demo">[[Try a fictional log|试用虚构记录]]</button></div>
+<label class="bound" for="bound">[[Error bound per net reading (g)|单次净增重的误差界限（克）]]<input id="bound" type="number" value="1" min="0.01" max="100" step="any" inputmode="decimal"></label>
+<input id="file" type="file" accept=".csv,text/csv" aria-label="Open a paired CSV">
+<div class="reportout" id="logOut" role="status"></div>
+</div>
+</section>
+<details class="timer" id="timer">
+<summary>[[Record a quiet interval|记录无滴水间隔]]</summary>
+<p>[[Time visible bursts with a dry observer, or enter release times in seconds from a separate recording. Keep the screen awake. A quiet end is incomplete evidence. Timing cannot determine mass.|干燥处的观察者可按键记录每阵出水，也可根据另行拍摄的录像录入秒数。保持屏幕常亮。结尾安静仍不代表排空，时刻也不能推算出水量。]]</p>
+<div class="buttons"><output id="watch" aria-live="off">000 s</output><button class="primary" id="start">[[Start clock|开始计时]]</button><button class="outline" id="mark" disabled>[[Mark a release|标记出水]]</button><button class="outline" id="stop" disabled>[[Stop|停止]]</button><button class="link" id="clear">[[Clear|清空]]</button></div>
+<label for="events">[[Seconds from shutoff, separated by commas|关水后的秒数，用逗号分隔]]</label>
+<textarea id="events" rows="2" placeholder="0.7, 2.6, 88, 92.1"></textarea>
+<p id="intervals" role="status"></p>
+<button id="saveTimes" class="link">[[Save event log|保存出水记录]]</button>
+</details>
+</main>
+<footer><span>[[The Last Rain · Numerical study · v1.0.0|最后一场雨 · 数值研究 · v1.0.0]]</span><a href="https://github.com/AlexYeh-Z/the-last-rain" target="_blank" rel="noreferrer">[[Data and methods|数据和方法]]</a><a href="#top">[[Top|回到顶部]]</a></footer>
+<script>@@JS@@</script>
+</body></html>

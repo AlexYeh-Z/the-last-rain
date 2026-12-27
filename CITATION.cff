@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the release and identify the solver, arm and case used."
+title: "The Last Rain — A study of showerhead drain-down after shutoff"
+authors:
+  - name: "The Last Rain contributors"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/AlexYeh-Z/the-last-rain"
+url: "https://github.com/AlexYeh-Z/the-last-rain/releases/tag/v1.0.0"
+keywords:
+  - showerhead
+  - capillarity
+  - drainage
+  - fluid mechanics
+  - reproducible research

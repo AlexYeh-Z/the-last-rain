@@ -1,0 +1,13 @@
+solver,family,arm,deltaNone,deltaAll,tieWeight
+instant,hand,park,-0.045580693,-5.302439483,
+instant,hand,design,-0.045135755,-8.038800568,
+instant,hand,both,-0.045580641,-8.039245454,
+instant,rain,park,1.129067569,-74.578770339,0.014913483
+instant,rain,design,11.492138096,-82.857093839,0.121804257
+instant,rain,both,-0.1281027,-94.477334635,
+finite,hand,park,-0.045309851,-5.301413685,
+finite,hand,design,-0.044540227,-8.037450054,
+finite,hand,both,-0.045309793,-8.038219619,
+finite,rain,park,1.093199023,-74.602868999,0.014441953
+finite,rain,design,21.609325318,-72.72813673,0.229064094
+finite,rain,both,0.4079514,-93.929510648,0.004324384

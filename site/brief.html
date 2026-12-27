@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>The Last Rain | Why showerheads drip after shutoff</title>
+<style>
+@font-face{font-family:Source;src:url(font:source) format('woff2');font-display:block}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+:root{--ink:#123244;--soft:#435e68;--teal:#006c61;--shirt:#aa4415;--blue:#155e8c;--rule:#bfcfce;--paper:#faf9f3}
+body{margin:0;color:var(--ink);font:11.35pt/1.435 "Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{width:210mm;height:296.6mm;position:relative;padding:12.7mm 16mm 16mm;break-after:page}
+section:last-of-type{break-after:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;font-size:9.6pt;line-height:1.38;font-weight:550;color:var(--soft)}
+header{padding-bottom:3.2mm;border-bottom:1.2pt solid var(--ink);margin-bottom:6.7mm}
+header span:last-child{color:var(--teal)}
+footer{position:absolute;bottom:9.5mm;left:16mm;right:16mm;border-top:1px solid var(--rule);padding-top:3mm;font-size:9.3pt}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font:normal 28pt/1.08 Source,Georgia,serif;letter-spacing:-.023em;text-wrap:balance}
+h1{font-size:42pt;letter-spacing:-.036em}
+h3{font-size:13.4pt;line-height:1.2;letter-spacing:-.013em;margin:4.8mm 0 1.5mm}
+p+p{margin-top:2.3mm}
+.lead{color:var(--soft);font-size:12.85pt;line-height:1.37;margin:3.2mm 0 4.6mm}
+.hero{font:normal 16pt/1.31 Source,Georgia,serif;letter-spacing:-.012em;margin:3.7mm 0 5.5mm}
+a{color:var(--blue);text-underline-offset:.15em}
+figure{margin:4.4mm 0 3.5mm}
+figure img{display:block;width:100%}
+figcaption,.fine{font-size:9.8pt;color:var(--soft);line-height:1.42;margin-top:2.4mm}
+.duo,.columns{display:grid;grid-template-columns:1fr 1fr;gap:5.8mm}
+.duo{gap:3mm}.duo img{width:100%;display:block}
+.call,.caution{margin-top:4.5mm;padding:3.8mm 4.6mm;background:#e5f1ec;color:#124d46;font-size:11.1pt}
+.caution{background:#faf0e4;color:#713813}
+table{width:100%;border-collapse:collapse;margin:3.3mm 0 4mm;font-size:10.8pt;line-height:1.34}
+th,td{border-bottom:1px solid var(--rule);padding:2.15mm 1.5mm;text-align:right}
+th{font-weight:600;color:var(--soft);font-size:10pt}
+th:first-child,td:first-child{padding-left:0;text-align:left}
+th:last-child,td:last-child{padding-right:0}
+.compact{width:76%;margin-inline:auto}.form td{height:9mm;padding-block:1mm}.form{margin-block:3mm 4mm}.intro{width:93%;margin-inline:auto}.tight td,.tight th{padding-block:1.38mm}.source{font-size:9.5pt}.fine b{color:var(--ink)}
+.tight td,.tight th{padding-block:1.55mm}
+.form{table-layout:fixed;margin:4mm 0 5mm;font-size:11.2pt}
+.form td,.form th{padding:2mm 1.7mm;border:1px solid #a8bdbe;text-align:center;vertical-align:middle}
+.form th{background:#ecf2ef;font-size:10.4pt}
+.form td{height:9.5mm}
+.form th:first-child{width:17mm}.form th:nth-child(2){width:21mm}
+.form th:nth-child(3){width:16mm}.form th:last-child{width:19mm}
+.form tbody tr:nth-child(4n+3),.form tbody tr:nth-child(4n+4){background:#f7f9f7}
+.fieldline{line-height:2.02;font-size:10.6pt;color:var(--soft)}
+.checklist{margin:2mm 0;padding-left:5mm}
+.checklist li{margin-top:3mm;padding-left:1.2mm}
+section:lang(zh-Hans){font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;font-size:11.7pt;line-height:1.57}
+section:lang(zh-Hans) h2{font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:700;letter-spacing:0;margin:0 0 4mm}
+section:lang(zh-Hans) h3{letter-spacing:0}
+section:lang(zh-Hans) .lead{font-size:12.5pt;line-height:1.5}
+section:lang(zh-Hans) figure{margin:3mm 0}
+section:lang(zh-Hans) figure img{width:85%;margin:auto}
+section:lang(zh-Hans) .fine{line-height:1.5}
+</style></head>
+<body>
+<section data-title="The question"><header></header><article>
+<h1>The Last Rain</h1>
+<p class="hero">The shower goes quiet. You reach for a towel. It rains again.<br>How much water was still overhead?</p>
+<figure class="intro"><img src="chart:mechanism" alt="A level chamber can hold water while a tilted one drains through low holes.">
+<figcaption>The water surface stays level as the housing turns. Drops indicate motion only.</figcaption></figure>
+<h3>Two ways to get a quiet showerhead</h3>
+<p>Water can run out promptly. It can also stay trapped behind small wet openings. A sudden route for air to enter can let some of that trapped water fall. Listening for the last drop cannot tell these cases apart.</p>
+<h3>Two ways to change the outcome</h3>
+<p>First we turn the same head. Then we change its internal slope, outlets and air path at the original angle. Each pair starts with the same amount of water.</p>
+<div class="call"><b>First move.</b> Keep the towel and yourself outside the spray zone. If the head already adjusts within easy reach, compare the usual position with a gentle tilt into the wet area. Collect what comes out early and what comes out later.</div>
+<p class="fine">All showerhead results are simulated. <a href="https://github.com/AlexYeh-Z/the-last-rain">Open study, code and offline lab</a></p>
+</article><footer></footer></section>
+
+<section data-title="01 &nbsp; / &nbsp; Parking angle"><header></header><article>
+<h2>What if you turn the face?</h2>
+<p class="lead">Measure the angle of the spray face from horizontal. At 0° the face is level and the jets point straight down.</p>
+<figure><img src="chart:parking" alt="Held volume and five-second late peak versus angle in 512 test settings.">
+<figcaption>We chose targets separately, using 16 angles per head in 96 screening conditions. Of the angles within 0.01 of the lowest score, we took the smallest. The minimum for the handheld was at 65°.</figcaption></figure>
+<h3>Where you start matters</h3>
+<p>In the separate test panel, handhelds starting at 4–14.2° held 29.60 mL on average at 30 s. With a 50° target they held 6.25 mL. For heads starting at 44.8–55°, the same comparison was 6.17 versus 6.18 mL. Little reason to chase a precise mark there.</p>
+<h3>How certain is the angle?</h3>
+<p>When we resampled the screening conditions 1,000 times, 45° and 50° accounted for 958 handheld choices. The overhead split between 14° and 15°. The test stopped at 15°.</p>
+<div class="caution"><b>Use the adjustment you already have.</b> A fixed or out-of-reach head stays put. Never climb, force a joint or aim the spray outside the wet area. The test angles are model settings. Follow the fitting’s own limits.</div>
+<p class="fine">See <a href="https://github.com/AlexYeh-Z/the-last-rain/blob/v1.0.0/data/parking.csv">parking.csv</a> and starting positions in <a href="https://github.com/AlexYeh-Z/the-last-rain/blob/v1.0.0/data/by-start.csv">by-start.csv</a>.</p>
+</article><footer></footer></section>
+
+<section data-title="02 &nbsp; / &nbsp; Internal design"><header></header><article>
+<h2>Give air a way back in</h2>
+<p class="lead">Can a designer move water to a low row and let air replace it sooner? We kept the chamber volume and total outlet area fixed.</p>
+<figure><img src="chart:plates" alt="Row positions and hole sizes for the reference and two screened designs.">
+<figcaption>The test chambers measure 92 × 60 × 8 mm and 210 × 154 × 6 mm before variation. Model 178 has 60 outlets. Model 176 has 180. Each layout uses an internal 15 mm fall.</figcaption></figure>
+<h3>What did most of the work?</h3>
+<p>On the overhead model, changing hole locations and sizes alone left 172.26 mL at 30 s, close to the usual 172.83. Internal slope alone left 142.39. An ideal, dedicated air path alone left 84.45. Together the three changes left 44.70.</p>
+<h3>What the screen could not decide</h3>
+<p>The selected fall hit the top of the grid. It costs housing depth. The ideal path admits air as soon as the water is turned off. A restricted path can slow drainage enough to move much of it into the late window. Page 5 tests that assumption.</p>
+<div class="caution"><b>Dry design study only.</b> The downloadable plates show hole patterns. They omit the housing, seals and air path. Never drill, plug or fit parts to a shower. Spray quality, pressure integrity and water safety require separate testing.</div>
+<p class="fine">72 handheld and 60 overhead layouts passed our geometric limits out of 192 per family.</p>
+</article><footer></footer></section>
+
+<section data-title="03 &nbsp; / &nbsp; Held-out results"><header></header><article>
+<h2>Less in the head, more on the floor?</h2>
+<p class="lead">Every comparison uses the same 512 new synthetic settings. At 90 s we split each run into two possible futures.</p>
+<figure class="compact"><img src="chart:balance" alt="Water collected early, water collected late and water left at 330 seconds in the air test."></figure>
+<table class="tight"><thead><tr><th>Mean volume (mL)</th><th>Left at 30 s</th><th>Peak 5 s</th><th>Late, quiet</th><th>Late, air test</th></tr></thead>
+<tbody id="means"></tbody></table>
+<p class="fine">Late covers 30–330 s. Quiet leaves the head undisturbed. The air test gives trapped air a permanent connection to the room at 90 s. Peak takes the largest fixed 5 s catch in either branch per case, then averages. Left and peak overlap.</p>
+<h3>How close to empty?</h3>
+<p>By 30 s the mean share drained rose with angle alone, from 70.5% to 84.8% for handhelds and from under 0.1% to 78.8% overhead. By 330 s just 63 and 73 of the 512 tilted cases had released 95% without an air test.</p>
+<p class="fine">The 90 s trigger is a stress test. Its frequency in real showers is unknown. See <a href="https://github.com/AlexYeh-Z/the-last-rain/blob/v1.0.0/docs/METHODS.md">methods and score</a>.</p>
+</article><footer></footer></section>
+
+<section data-title="04 &nbsp; / &nbsp; Where the prediction breaks"><header></header><article>
+<h2>A sudden release after a long pause</h2>
+<p class="lead">In overhead case 90, tilting removes 56.9 mL of water before 30 s. The next five seconds after air enters are worse.</p>
+<figure class="intro"><img src="chart:reversal" alt="Case 90. Tilting lowers the amount held, but the late five-second release grows from zero to about 57.5 mL.">
+<figcaption>Choose “Show a counterexample” in the lab. Pause at 92 s and switch the air test off. Both versions start from exactly the same fill.</figcaption></figure>
+<h3>What changes if air needs time to enter?</h3>
+<p>A second calculation tracks pressure and restricts air flow. It still finds a reversal here. Across all overhead cases, the usual mean peak falls from 49.09 to 20.12 mL when we change the calculation. For the tilted head it falls from 10.50 to 8.70 mL.</p>
+<h3>A check against an actual hole</h3>
+<p>In a bottle experiment, water stopped roughly 10 mm above a 2 mm opening. With the same surface tension, our usual pinning range gives only 0.66–6.18 mm. A bottle wall differs from a shower nozzle. We included the stronger threshold as a separate test. It reverses the average overhead peak comparison on that subset.</p>
+<p class="fine"><a href="https://doi.org/10.1088/0031-9120/51/4/045014">R. Cross, Physics Education 51, 045014 (2016), section 2.2</a>. See the <a href="https://github.com/AlexYeh-Z/the-last-rain/blob/v1.0.0/docs/AIR.md">second model</a> for the 128-case checks. Neither model predicts when a wet film will break in a bathroom.</p>
+<div class="call"><b>Design sensitivity.</b> Across 128 overhead settings, a narrow 0.4 mm return left 74.31 mL to drain late without a disturbance. A 2.4 mm return left 12.36 mL to drain late.</div>
+</article><footer></footer></section>
+
+<section data-title="05 &nbsp; / &nbsp; At home"><header></header><article>
+<h2>Weigh the rain that reaches you</h2>
+<p class="lead">A pair of wide collectors, a timer and a scale can answer a simpler question. Which position leaves you with the smaller late catch?</p>
+<figure class="intro"><img src="chart:field" alt="Weigh early and late catches separately. Compare positions in six pairs."></figure>
+<h3>Set up dry, then use cool water</h3>
+<p>Keep the scale and observer dry. Catch both directions without blocking the drain. Hold spray mode, flow, run time and hose position steady. Time from shutoff.</p>
+<h3>Change just one thing</h3>
+<p>A uses your usual position. For B use one allowed, repeatable tilt. Make the move promptly after shutoff with collection already in place. Keep the head still afterward. The artificial air event belongs only to the simulation.</p>
+<h3>Decide what counts before you begin</h3>
+<p>Weigh each catch away from the shower and subtract its empty mass. Note any discharge in the last 30 s. If collection misses water or a timing mark, flag the pair and repeat it. Never turn a missed catch into a zero.</p>
+<div class="caution">If water keeps coming, stop the test and consult the maker or a qualified service technician. The model has no continuing supply and cannot diagnose a leak. The 330 s mark is only the end of this measurement.</div>
+</article><footer></footer></section>
+
+<section data-title="06 &nbsp; / &nbsp; Fillable record"><header></header><article>
+<h2>Six pairs, twelve runs</h2>
+<p class="lead">Keep the row order. Record net grams to the precision of your scale. Keep this copy private and save it under a new name.</p>
+<div class="fieldline">Head ______________________ &nbsp;&nbsp; A _____________________ &nbsp;&nbsp; B _____________________<br>
+Run time __________ s &nbsp;&nbsp; Mode __________________ &nbsp;&nbsp; Error bound per net reading ________ g</div>
+<table class="form"><thead><tr><th>Pair</th><th>Order</th><th>Arm</th><th>Early (g)</th><th>Late (g)</th><th>Extra (g)</th><th>Tail</th></tr></thead><tbody></tbody></table>
+<p><b>Early</b> covers 0–30 s. <b>Late</b> covers 30–330 s. Write <b>1</b> in Tail if any water fell from 300 to 330 s, otherwise <b>0</b>. Count that water in Late only once.</p>
+<p><b>Extra</b> is optional. At 330 s, use the same permitted gentle repositioning in both arms and collect for 30 more seconds. Skip this entire column if you cannot do it safely and consistently. This catch may leave water inside.</p>
+<h3>Read the difference</h3>
+<p>Subtract A from B in each pair. Negative means less in B. Differences within twice the error bound are unresolved. Report the median and counts in all three groups.</p>
+<p class="fine">To analyse locally, transfer the readings to <a href="https://github.com/AlexYeh-Z/the-last-rain/blob/v1.0.0/examples/blank.csv">blank.csv</a>. Extra goes in recovery_g. Open the file in the lab. Entering numbers in this PDF does not calculate or send anything.</p>
+</article><footer></footer></section>
+
+<section lang="zh-Hans" data-title="07 &nbsp; / &nbsp; 中文摘要"><header></header><article>
+<h2>最后一场雨</h2>
+<p class="lead">花洒安静了，毛巾刚伸过去，又落下一阵水。问题在于，水可能已经排掉，也可能还被留在花洒里。光听声音，很难分清。</p>
+<figure><img src="chart:air" alt="顶喷模型中，进气快慢会显著改变后段出水量。"></figure>
+<h3>先试一个容易复原的动作</h3>
+<p>让人和毛巾离开落水区。仅当原有调节机构伸手可及、活动自如时，关水后把喷面轻轻倾向湿区。喷面水平向下记作 0°。模型中，接近水平的手持花洒可优先比较约 45° 至 50° 的位置，顶喷比较了约 14° 至 15°。已经明显倾斜的手持花洒平均收益很小。固定顶喷保持原位，不登高、不强拧、不拆改。</p>
+<h3>为什么还要量后面五分钟？</h3>
+<p>在 512 组模拟顶喷工况中，倾斜让 30 秒平均余水从 172.83 降到 36.42 毫升。但没有额外扰动时，后五分钟平均出水从 0.49 增至 1.61 毫升。第 90 秒让空气进入是人为设定的压力测试，不能据此推断家里何时再次落水。</p>
+<h3>在家用两只盆做对照</h3>
+<p>使用凉水，保持水量、模式和开水时长相同。按第 7 页做六组配对。A 用原位，B 只改一个角度。分开称量前 30 秒和接下来 5 分钟的净增重，末 30 秒有落水就标 1。补测可全留空。单次净重误差若为 1 克，两次差值在 2 克以内就记作不确定。</p>
+<p class="fine">仅改角度时，手持和顶喷在前 30 秒平均排出 84.8% 和 78.8%。到 330 秒，两类各 512 组里只有 63 和 73 组在无扰动下排出九成五。本研究没有家庭实测。若持续出水，请联系厂家或专业人员。观察终点不能用作漏水判据。<a style="white-space:nowrap" href="https://github.com/AlexYeh-Z/the-last-rain/blob/v1.0.0/docs/zh-CN.md">完整中文说明</a></p>
+</article><footer></footer></section>
+</body></html>

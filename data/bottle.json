@@ -1,0 +1,17 @@
+{
+  "source": "https://doi.org/10.1088/0031-9120/51/4/045014",
+  "section": "2.2",
+  "diameterMm": 2,
+  "surfaceTension": 0.072,
+  "approxStopMm": 10,
+  "fullCapMm": 14.708315714,
+  "impliedCoefficient": 0.6798875,
+  "panelPinMm": [
+    0.661874207,
+    6.1774926
+  ],
+  "stressPinMm": [
+    0.220624736,
+    12.502068357
+  ]
+}

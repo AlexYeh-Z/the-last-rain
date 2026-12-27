@@ -1,0 +1,13 @@
+pair,order,arm,early_g,late_g,recovery_g,tail
+1,AB,A,,,,
+1,AB,B,,,,
+2,BA,B,,,,
+2,BA,A,,,,
+3,BA,B,,,,
+3,BA,A,,,,
+4,AB,A,,,,
+4,AB,B,,,,
+5,AB,A,,,,
+5,AB,B,,,,
+6,BA,B,,,,
+6,BA,A,,,,

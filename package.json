@@ -1,0 +1,23 @@
+{
+  "name": "the-last-rain",
+  "version": "1.0.0",
+  "description": "A reproducible study of showerhead drain-down, sudden releases and retained water.",
+  "private": true,
+  "license": "MIT",
+  "repository": "github:AlexYeh-Z/the-last-rain",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "screen": "node study/run.js select",
+    "verify": "node tools/run.js --verify",
+    "reproduce": "node tools/run.js --write && npm test",
+    "example": "node tools/check-log.js examples/synthetic.csv",
+    "build": "node tools/figures.js && node tools/plates.js && node tools/build.js",
+    "audit:python": "python3 audit/review.py",
+    "test:browser": "node test/browser.js",
+    "movies": "node tools/movies.js",
+    "brief": "node tools/brief.js"
+  }
+}

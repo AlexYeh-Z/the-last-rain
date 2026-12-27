@@ -1,0 +1,46 @@
+{
+  "hand": {
+    "angle": 50,
+    "minAngle": 65,
+    "designID": 178,
+    "profile": {
+      "fall": 15,
+      "span": 0.96,
+      "edge": 0.9,
+      "vent": true
+    },
+    "stage": {
+      "first": 50,
+      "angle": 0,
+      "after": 20
+    },
+    "withoutVent": {
+      "fall": 15,
+      "span": 0.9,
+      "edge": 1.15,
+      "vent": false
+    }
+  },
+  "rain": {
+    "angle": 15,
+    "minAngle": 15,
+    "designID": 176,
+    "profile": {
+      "fall": 15,
+      "span": 0.9,
+      "edge": 1.15,
+      "vent": true
+    },
+    "stage": {
+      "first": 15,
+      "angle": 0,
+      "after": 20
+    },
+    "withoutVent": {
+      "fall": 15,
+      "span": 0.9,
+      "edge": 1.15,
+      "vent": false
+    }
+  }
+}
